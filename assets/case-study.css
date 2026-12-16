@@ -1,0 +1,137 @@
+/* Dark theme for the older case-study pages.
+   Loaded after each page's own <style>, so it re-colours the existing classes
+   without changing the content. Matches assets/site.css (homepage). */
+
+:root {
+  --bg: #0c0f10;
+  --surface: #121718;
+  --text: #eef2f1;
+  --muted: #9ca8a5;
+  --faint: #6f7a78;
+  --accent: #a9e3d3;
+  --accent-light: rgba(169,227,211,0.1);
+  --accent-mid: #a9e3d3;
+  --border: rgba(255,255,255,0.07);
+  --border-mid: rgba(255,255,255,0.18);
+
+  --danger: #f07a7a; --danger-bg: rgba(240,122,122,0.1); --danger-text: #f5a5a5; --danger-border: rgba(240,122,122,0.35);
+  --warn: #f0b45a; --warn-bg: rgba(240,180,90,0.08); --warn-text: #f3cc92; --warn-border: rgba(240,180,90,0.3);
+  --info: #6fb2f0; --info-bg: rgba(111,178,240,0.1); --info-text: #9ecbf6; --info-border: rgba(111,178,240,0.3);
+  --success: #9bd36a; --success-bg: rgba(155,211,106,0.1); --success-text: #b9e292; --success-border: rgba(155,211,106,0.3);
+  --psych-bg: rgba(160,150,240,0.14); --psych-text: #c6bff8; --psych-border: rgba(160,150,240,0.35);
+  --teal-bg: rgba(169,227,211,0.1); --teal-text: #a9e3d3; --teal-border: rgba(169,227,211,0.35);
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+body { font-family: var(--font-sans); background: var(--bg); color: var(--text); }
+::selection { background: rgba(169,227,211,0.3); }
+:focus-visible { outline: 2px solid #a9e3d3; outline-offset: 3px; border-radius: 6px; }
+
+/* Headings: replace the serif with the homepage's bold sans */
+h1, .hero h1, .section-heading, .impact-num, .result-num, .exec-highlight-num {
+  font-family: var(--font-sans); font-weight: 700; letter-spacing: -0.03em;
+}
+h1 em, .hero h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, #eef2f1 0%, #a9e3d3 60%, #6fcdb3 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.section-heading { font-size: 1.6rem; margin-top: 3rem; }
+.impact-num, .result-num, .exec-highlight-num { color: #a9e3d3; }
+
+/* NAV (same layout as the homepage) */
+nav.topnav {
+  position: sticky; top: 0; z-index: 100; height: 68px; padding: 0;
+  display: block;
+  background: rgba(12,15,16,0.8);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.topnav .nav-inner {
+  max-width: 1160px; height: 100%; margin: 0 auto; padding: 0 1.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.topnav .brand { font-weight: 600; font-size: 18px; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
+.topnav .brand span { color: #a9e3d3; }
+.topnav .nav-back { font: 500 13px var(--mono); color: var(--muted); text-decoration: none; }
+.topnav .nav-back:hover { color: var(--text); }
+.topnav .nav-cta {
+  display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px;
+  background: #eef2f1; color: #0c0f10; font-size: 14px; font-weight: 500; text-decoration: none;
+}
+.topnav .nav-cta:hover { background: #fff; }
+
+/* HERO becomes the glowing grid panel */
+.hero {
+  position: relative; overflow: hidden;
+  max-width: 1000px; margin: 1.5rem auto 0; padding: 3.5rem 3rem 2.5rem;
+  border: 1px solid var(--border); border-radius: 28px;
+  background:
+    radial-gradient(70% 90% at 100% 100%, rgba(169,227,211,0.38) 0%, rgba(111,205,179,0.12) 35%, transparent 70%),
+    linear-gradient(180deg, #121617 0%, #101415 100%);
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: linear-gradient(180deg, #000 20%, transparent 85%);
+  mask-image: linear-gradient(180deg, #000 20%, transparent 85%);
+}
+.hero > * { position: relative; }
+.hero h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); line-height: 1.1; }
+.hero-sub { font-weight: 400; font-size: 16px; }
+.hero-eyebrow {
+  font: 500 12.5px var(--mono); letter-spacing: 0; text-transform: none;
+  color: #a9e3d3; background: rgba(169,227,211,0.08); border: 1px solid rgba(169,227,211,0.22);
+}
+.hero-eyebrow::before { background: #a9e3d3; }
+.meta-tag { font-family: var(--mono); font-size: 11.5px; }
+.impact-card { background: rgba(10,13,14,0.6); border-color: rgba(255,255,255,0.1); }
+.hero .disclaimer, .hero .exec-summary { margin-bottom: 0; }
+.hero .disclaimer + .exec-summary { margin-top: 1rem; }
+.exec-summary { background: rgba(10,13,14,0.6); }
+.exec-text { font-weight: 400; }
+
+/* CONTENT WIDTH */
+.wrap { max-width: 1000px; padding: 0 3rem 3rem; }
+
+/* ACCORDIONS & CARDS */
+.acc-item { border-color: var(--border); }
+.acc-item:hover { box-shadow: none; border-color: rgba(255,255,255,0.13); }
+.acc-trigger { font-family: var(--font-sans); color: var(--text); }
+.acc-trigger:hover { background: rgba(255,255,255,0.025); }
+.acc-step-badge { font-family: var(--mono); color: #a9e3d3; background: rgba(169,227,211,0.08); }
+.acc-icon { background: rgba(255,255,255,0.05); }
+.acc-item.open { border-color: rgba(169,227,211,0.25); }
+.block-label { font-family: var(--mono); letter-spacing: 0.02em; text-transform: lowercase; font-size: 12px; }
+.items li { color: #d9dfdd; }
+.timeline-dot { background: rgba(169,227,211,0.1); border-color: #a9e3d3; }
+.timeline-label { font-family: var(--mono); letter-spacing: 0.02em; text-transform: lowercase; }
+.gallery-label, .exec-label, .tier-label { font-family: var(--mono); letter-spacing: 0.02em; text-transform: lowercase; }
+.gallery-item:hover, .acc-item:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.35); }
+.source-url, .ref-url { color: #a9e3d3; }
+.exp-id { background: rgba(255,255,255,0.05); }
+.funnel-step-row { background: var(--surface); }
+.result-item, .impact-item { background: var(--surface); border: 1px solid var(--border); }
+
+/* FOOTER */
+hr.divider { max-width: 1000px; margin: 0 auto; }
+.footer-note { font-family: var(--mono); font-size: 13px; padding: 2.5rem 2rem 3rem; }
+.footer-note a { color: #a9e3d3; }
+
+@media (max-width: 720px) {
+  .hero { margin: 1rem 1rem 0; padding: 2.25rem 1.25rem 1.75rem; border-radius: 22px; }
+  .wrap { padding: 0 1rem 2rem; }
+  .topnav .nav-back { display: none; }
+  .acc-step-badge { min-width: 0; }
+  .acc-trigger { flex-wrap: wrap; padding: 1.1rem 1.15rem; }
+  .acc-body { padding: 0 1.15rem 1.25rem; }
+  .funnel-step-row { flex-wrap: wrap; }
+  .funnel-step-note { text-align: left; max-width: none; }
+}

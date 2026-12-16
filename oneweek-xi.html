@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OneWeek XI — Case study · Josué Cornejo</title>
+<meta name="description" content="OneWeek XI: a 0→1 side project that builds an optimized squad for one gameweek in Fantasy Premier League from seven plain questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Main">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand">Josué <span>Cornejo</span></a>
+    <div class="nav-links">
+      <a href="index.html#featured" aria-current="page">OneWeek XI</a>
+      <a href="index.html#work">Case studies</a>
+      <a href="index.html#shipped">Shipped</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <a class="icon-btn" href="https://www.linkedin.com/in/joscornejo/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.79 2.66 4.79 6.12V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4V9.75Z"/></svg>
+      </a>
+      <a class="icon-btn" href="https://josuecornejo.notion.site/Product-portfolio-057d3b8b709c494da227a21bd54a122f" target="_blank" rel="noopener" aria-label="Notion portfolio (previous work)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M9 16V8l6 8V8"/></svg>
+      </a>
+      <a class="btn btn-light btn-sm" href="https://josuecornejoarias.com/oneweek-xi" target="_blank" rel="noopener">Try it live ↗</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero-panel">
+  <div class="sq" style="top:60px;right:18%"></div>
+  <div class="sq" style="top:244px;left:62%"></div>
+  <div class="cs-hero">
+    <a class="back" href="index.html#featured">← Back to portfolio</a>
+    <span class="status"><span class="pulse"></span>Live · Side project · 0→1</span>
+    <h1>OneWeek XI<span class="role">A squad builder for one gameweek in Fantasy Premier League</span></h1>
+    <p class="lead">Fantasy Premier League managers who play a one-week chip must rebuild a full 15-player squad under a budget, usually just before the deadline. OneWeek XI turns that into <strong>seven plain questions</strong> and an optimized squad that explains itself.</p>
+    <div class="cta">
+      <a class="btn btn-light" href="https://josuecornejoarias.com/oneweek-xi" target="_blank" rel="noopener">Try it live ↗</a>
+      <a class="btn btn-ghost" href="#how">How it works <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section>
+    <div class="eyebrow">summary</div>
+    <div class="summary">
+      <div class="card"><h4>problem</h4><p>Building a one-week squad means weighing hundreds of players, fixtures and prices against a budget and a three-per-club limit.</p></div>
+      <div class="card"><h4>my role</h4><p>Everything, end to end: PRD, product decisions, UX and visual design, build, security and launch.</p></div>
+      <div class="card"><h4>solution</h4><p>A guided seven-step form that feeds an optimizer, then a results page that shows the formation, captain and confidence.</p></div>
+      <div class="card"><h4>stack</h4><p>Next.js and TypeScript, live public game data, Vercel, Cloudflare Turnstile and cookieless PostHog.</p></div>
+    </div>
+  </section>
+
+  <section id="how" class="prose">
+    <div class="eyebrow">how it works</div>
+    <h2>Seven questions instead of a spreadsheet</h2>
+    <p>Most tools hand managers a table of numbers. I started from the decisions a manager actually makes, and turned each one into a question with a sensible default. Every step has a clear back link, so changing an answer never means starting over.</p>
+    <ol class="steps">
+      <li><span class="num">1</span><div><b>League position</b>Leading your mini-league calls for safety; chasing calls for differentials.</div></li>
+      <li><span class="num">2</span><div><b>Risk appetite</b>A suggested level based on position, which the manager can override.</div></li>
+      <li><span class="num">3</span><div><b>Favourite club</b>Optional, with the opponent and venue shown, for example "vs Newcastle (home)".</div></li>
+      <li><span class="num">4</span><div><b>Home advantage and attacking style</b>Small, transparent weightings, not a black box.</div></li>
+      <li><span class="num">5</span><div><b>A key player to keep</b>Each detail is labelled: club, position, price, ownership, this week's fixture.</div></li>
+      <li><span class="num">6</span><div><b>Review and a quick human check</b>Then the optimized squad, laid out in its formation.</div></li>
+    </ol>
+  </section>
+
+  <section class="prose">
+    <div class="eyebrow">product decisions</div>
+    <h2>What I chose, and why</h2>
+  </section>
+  <div class="decisions">
+    <div class="card decision"><span class="tag">trust</span><h4>Show a confidence score, and explain it</h4><p>A bare number left users unsure whether it was good. The score now has a High / Medium / Low scale, lists what lowered it (differentials, rotation risk, injury doubts) and says how to raise it.</p></div>
+    <div class="card decision"><span class="tag">clarity</span><h4>The formation leads the results</h4><p>The suggested formation appears at the top, and the player cards are laid out in that shape on a pitch, so a 3-4-3 never looks like a jumble of rows.</p></div>
+    <div class="card decision"><span class="tag">simplicity</span><h4>The captain is always the top scorer</h4><p>Early versions mixed in user preferences. Feedback showed that felt wrong, so the armband now always goes to the highest projected scorer, with the next best as vice.</p></div>
+    <div class="card decision"><span class="tag">abuse prevention</span><h4>A human check and a 60-second cooldown</h4><p>Each squad build is costly, so builds sit behind Cloudflare Turnstile and a signed cooldown. There are no accounts and no personal data to protect.</p></div>
+  </div>
+
+  <section class="prose">
+    <div class="eyebrow">under the hood</div>
+    <h2>A fast, explainable optimizer</h2>
+    <p>The optimizer picks <strong>2 goalkeepers, 5 defenders, 5 midfielders and 3 forwards</strong> within £100.0M and no more than three players per club. It tries seven formations, then trades players down where it loses the least points per pound and back up where it gains the most, until the budget is used well.</p>
+    <p>Every adjustment is a visible multiplier, such as a bonus for a favourable fixture or for playing at home, so each pick on the results page can carry a short reason. If the live game data is unavailable, the app falls back to a clearly labelled demo snapshot instead of failing.</p>
+  </section>
+
+  <section class="prose">
+    <div class="eyebrow">launch</div>
+    <h2>Shipped like a real product</h2>
+    <p>Before launch I ran a security pass: strict browser security headers, a request size limit, no secrets in the browser code, a private repository, and analytics that set no cookies and store no IP addresses. It runs on Vercel and is served from this site at /oneweek-xi.</p>
+    <p><strong>Next:</strong> measure where people drop off in the seven steps, and test whether showing the confidence explanation up front increases how many managers use the squad.</p>
+  </section>
+
+  <div class="card contact">
+    <div class="eyebrow">try it</div>
+    <h2>Build your one-week team</h2>
+    <p>No sign-up. About a minute from the first question to a full squad.</p>
+    <div class="cta">
+      <a class="btn btn-light" href="https://josuecornejoarias.com/oneweek-xi" target="_blank" rel="noopener">Open OneWeek XI ↗</a>
+      <a class="btn btn-ghost" href="index.html#work">More case studies</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>OneWeek XI is an independent project, not affiliated with or endorsed by the Premier League or Fantasy Premier League.</p>
+    <nav aria-label="Footer">
+      <a href="mailto:joscornejoa@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/joscornejo/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://josuecornejo.notion.site/Product-portfolio-057d3b8b709c494da227a21bd54a122f" target="_blank" rel="noopener">Notion</a>
+    </nav>
+  </footer>
+</main>
+
+</body>
+</html>

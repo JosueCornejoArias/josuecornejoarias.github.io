@@ -7,7 +7,7 @@
 <title>NPS Experiment — Blue Medical · Josué Cornejo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -114,12 +114,16 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:0}
 .footer-note a{color:var(--accent-mid);text-decoration:none}
 @media(max-width:640px){.two-col{grid-template-columns:1fr}.impact-grid{grid-template-columns:1fr 1fr}.result-grid{grid-template-columns:1fr 1fr}.sources-grid{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="assets/case-study.css">
 </head>
-<body>
+<body id="top">
 
-<nav>
-  <a href="/index.html" class="nav-back">← Back to portfolio</a>
-  <a href="/index.html" class="nav-name">Josué Cornejo</a>
+<nav class="topnav" aria-label="Main">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">Josué <span>Cornejo</span></a>
+    <a href="index.html#work" class="nav-back">← All case studies</a>
+    <a href="mailto:joscornejoa@gmail.com" class="nav-cta">Contact me</a>
+  </div>
 </nav>
 
 <div class="hero">
@@ -405,7 +409,7 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:0}
 
 <hr class="divider">
 <div class="footer-note">
-  <a href="/index.html">← Back to portfolio</a> &nbsp;·&nbsp; <a href="#top">↑ Top</a>
+  <a href="index.html">← Back to portfolio</a> &nbsp;·&nbsp; <a href="#top">↑ Top</a>
 </div>
 
 <script>

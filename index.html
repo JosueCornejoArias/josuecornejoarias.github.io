@@ -3,677 +3,284 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Josué Cornejo — CRO & Growth PM</title>
+<title>Josué Cornejo — Product Manager</title>
+<meta name="description" content="Josué Cornejo Arias, Product Manager. Case studies in conversion, experimentation and discovery, plus OneWeek XI, a 0→1 side project.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --bg: #F7F5F0;
-    --surface: #FFFFFF;
-    --text: #1A1A1A;
-    --text-muted: #6B6860;
-    --text-faint: #9C9A95;
-    --accent: #1A3A2A;
-    --accent-light: #E8F0EB;
-    --accent-mid: #2D5C40;
-    --border: rgba(0,0,0,0.08);
-    --border-mid: rgba(0,0,0,0.14);
-    --tag-cro-bg: #E8F0EB;
-    --tag-cro: #1A3A2A;
-    --tag-exp-bg: #EEF2FF;
-    --tag-exp: #2D3A8C;
-    --tag-disc-bg: #FFF7E6;
-    --tag-disc: #7A4F00;
-    --radius: 12px;
-    --radius-sm: 8px;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    font-size: 16px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* NAV */
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(247,245,240,0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    padding: 0 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 56px;
-  }
-  .nav-name {
-    font-family: 'DM Serif Display', serif;
-    font-size: 18px;
-    color: var(--text);
-    text-decoration: none;
-  }
-  .nav-links { display: flex; gap: 2rem; }
-  .nav-links a {
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--text-muted);
-    text-decoration: none;
-    letter-spacing: 0.02em;
-    transition: color 0.15s;
-  }
-  .nav-links a:hover { color: var(--text); }
-
-  /* HERO */
-  .hero {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 5rem 2rem 4rem;
-  }
-  .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent-mid);
-    background: var(--accent-light);
-    padding: 5px 14px;
-    border-radius: 99px;
-    margin-bottom: 1.75rem;
-  }
-  .hero-eyebrow::before {
-    content: '';
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--accent-mid);
-  }
-  .hero h1 {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(2.2rem, 5vw, 3.4rem);
-    line-height: 1.15;
-    color: var(--text);
-    margin-bottom: 1.25rem;
-    max-width: 720px;
-  }
-  .hero h1 em {
-    font-style: italic;
-    color: var(--accent-mid);
-  }
-  .hero-sub {
-    font-size: 17px;
-    color: var(--text-muted);
-    max-width: 560px;
-    line-height: 1.75;
-    margin-bottom: 2.5rem;
-    font-weight: 300;
-  }
-  .hero-metrics {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    max-width: 560px;
-    margin-bottom: 2.5rem;
-  }
-  .metric {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 1rem 1.1rem;
-  }
-  .metric-num {
-    font-family: 'DM Serif Display', serif;
-    font-size: 26px;
-    color: var(--text);
-    line-height: 1.1;
-    margin-bottom: 4px;
-  }
-  .metric-label {
-    font-size: 11px;
-    color: var(--text-muted);
-    line-height: 1.45;
-    font-weight: 400;
-  }
-  .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 10px 20px;
-    border-radius: var(--radius-sm);
-    font-size: 14px;
-    font-weight: 500;
-    font-family: 'DM Sans', sans-serif;
-    cursor: pointer;
-    text-decoration: none;
-    transition: all 0.15s;
-    border: none;
-  }
-  .btn-dark {
-    background: var(--accent);
-    color: #fff;
-  }
-  .btn-dark:hover { background: var(--accent-mid); }
-  .btn-outline {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border-mid);
-  }
-  .btn-outline:hover { background: var(--surface); }
-
-  /* SECTIONS */
-  .section {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 3rem 2rem;
-  }
-  .section-label {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-faint);
-    margin-bottom: 1.75rem;
-  }
-  hr.divider {
-    max-width: 900px;
-    margin: 0 auto;
-    border: none;
-    border-top: 1px solid var(--border);
-  }
-
-  /* BANNER */
-  .hs-banner {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    background: var(--accent-light);
-    border: 1px solid rgba(45,92,64,0.18);
-    border-radius: var(--radius-sm);
-    padding: 14px 18px;
-    margin-bottom: 2rem;
-  }
-  .hs-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--accent-mid);
-    margin-top: 5px;
-    flex-shrink: 0;
-  }
-  .hs-banner p {
-    font-size: 13px;
-    color: var(--accent);
-    line-height: 1.6;
-  }
-
-  /* CASE CARDS */
-  .cases { display: flex; flex-direction: column; gap: 16px; }
-  .case-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.75rem;
-    border-left: 3px solid var(--accent);
-    transition: box-shadow 0.2s, border-color 0.2s;
-  }
-  .case-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
-
-  .case-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1rem; }
-  .tag {
-    font-size: 11px;
-    font-weight: 500;
-    padding: 3px 10px;
-    border-radius: 99px;
-    letter-spacing: 0.02em;
-  }
-  .tag-cro { background: var(--tag-cro-bg); color: var(--tag-cro); }
-  .tag-exp { background: var(--tag-exp-bg); color: var(--tag-exp); }
-  .tag-disc { background: var(--tag-disc-bg); color: var(--tag-disc); }
-  .tag-neutral { background: #F0EFEB; color: var(--text-muted); }
-
-  .case-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: 20px;
-    color: var(--text);
-    margin-bottom: 4px;
-    line-height: 1.3;
-  }
-  .case-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 1.25rem; }
-
-  .case-metrics {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 1.25rem;
-  }
-  .case-metric {
-    background: var(--bg);
-    border-radius: var(--radius-sm);
-    padding: 0.75rem 0.875rem;
-  }
-  .case-metric-num {
-    font-family: 'DM Serif Display', serif;
-    font-size: 20px;
-    color: var(--text);
-    line-height: 1.1;
-    margin-bottom: 3px;
-  }
-  .case-metric-label { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
-
-  .case-body { font-size: 14px; color: var(--text-muted); line-height: 1.75; margin-bottom: 1.25rem; }
-
-  .toggle-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--accent-mid);
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-    padding: 0;
-    transition: color 0.15s;
-  }
-  .toggle-btn:hover { color: var(--accent); }
-  .toggle-btn svg { transition: transform 0.2s; }
-  .toggle-btn.open svg { transform: rotate(180deg); }
-
-  .case-expand {
-    display: none;
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border);
-  }
-  .case-expand.open { display: block; }
-
-  .story-step { display: flex; gap: 14px; margin-bottom: 1.25rem; }
-  .step-num {
-    width: 26px; height: 26px;
-    border-radius: 50%;
-    background: var(--accent-light);
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-  .step-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 5px; }
-  .step-text { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
-
-  /* LIVE PRODUCTS */
-  .live-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 12px;
-  }
-  .live-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.25rem 1.375rem;
-    transition: box-shadow 0.2s;
-  }
-  .live-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
-  .live-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
-  .live-role { font-size: 12px; color: var(--text-faint); margin-bottom: 8px; }
-  .live-desc { font-size: 13px; color: var(--text-muted); line-height: 1.55; margin-bottom: 12px; }
-  .live-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--accent-mid);
-    text-decoration: none;
-  }
-  .live-link:hover { text-decoration: underline; }
-  .live-link svg { opacity: 0.7; }
-
-  /* TOOLS */
-  .tools-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 8px;
-  }
-  .tool-chip {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 10px 14px;
-    font-size: 13px;
-    color: var(--text);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .tool-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--accent-mid);
-    flex-shrink: 0;
-  }
-
-  /* FOOTER */
-  footer {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 2rem 2rem 3rem;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 2rem;
-    flex-wrap: wrap;
-  }
-  .footer-note { font-size: 12px; color: var(--text-faint); line-height: 1.7; max-width: 480px; }
-  .footer-contact { font-size: 13px; color: var(--text-muted); }
-  .footer-contact a { color: var(--accent-mid); text-decoration: none; }
-  .footer-contact a:hover { text-decoration: underline; }
-
-  /* ANIMATIONS */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .hero > * {
-    animation: fadeUp 0.5s ease both;
-  }
-  .hero > *:nth-child(1) { animation-delay: 0.05s; }
-  .hero > *:nth-child(2) { animation-delay: 0.12s; }
-  .hero > *:nth-child(3) { animation-delay: 0.18s; }
-  .hero > *:nth-child(4) { animation-delay: 0.24s; }
-  .hero > *:nth-child(5) { animation-delay: 0.30s; }
-
-  @media (max-width: 600px) {
-    .hero-metrics { grid-template-columns: 1fr 1fr; }
-    .case-metrics { grid-template-columns: 1fr 1fr; }
-    .nav-links { display: none; }
-    .hero h1 { font-size: 2rem; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
-<nav>
-  <a href="#" class="nav-name">Josue Cornejo Arias</a>
-  <div class="nav-links">
-    <a href="#cases">Work</a>
-    <a href="#live">Live products</a>
-    <a href="#tools">Tools</a>
+<nav class="topnav" aria-label="Main">
+  <div class="wrap nav-inner">
+    <a href="#" class="brand">Josué <span>Cornejo</span></a>
+    <div class="nav-links">
+      <a href="#featured">OneWeek XI</a>
+      <a href="#work">Case studies</a>
+      <a href="#shipped">Shipped</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <a class="icon-btn" href="https://www.linkedin.com/in/joscornejo/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.79 2.66 4.79 6.12V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4V9.75Z"/></svg>
+      </a>
+      <a class="icon-btn" href="https://josuecornejo.notion.site/Product-portfolio-057d3b8b709c494da227a21bd54a122f" target="_blank" rel="noopener" aria-label="Notion portfolio (previous work)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M9 16V8l6 8V8"/></svg>
+      </a>
+      <a class="btn btn-light btn-sm" href="mailto:joscornejoa@gmail.com">Contact me</a>
+    </div>
   </div>
 </nav>
 
-<div class="hero">
-  <div class="hero-eyebrow">Product Manager | Senior Project Manager | SaaS &amp; Digital Transformation | Stanford-Certified</div>
-  <h1>Product Manager &amp; Senior PM — <em>from discovery to delivery.</em></h1>
-  <p class="hero-sub">Product Manager and Senior Project Manager with 6+ years building digital products across Central America and the Caribbean. I work across the full product lifecycle — from user discovery and experimentation to delivery and optimization — spanning SaaS, healthcare, e-commerce, and digital transformation programs. Stanford-certified in project management.</p>
-  <div class="hero-metrics">
-    <div class="metric">
-      <div class="metric-num">~50%</div>
-      <div class="metric-label">scheduling conversion rate lift</div>
-    </div>
-    <div class="metric">
-      <div class="metric-num">25%</div>
-      <div class="metric-label">reduction in avg. time-to-book</div>
-    </div>
-    <div class="metric">
-      <div class="metric-num">2.1×</div>
-      <div class="metric-label">calculator-to-quote conversion</div>
-    </div>
-  </div>
-  <div class="hero-cta">
-    <a href="#cases" class="btn btn-dark">View case studies</a>
-    <a href="mailto:joscornejoa@gmail.com" class="btn btn-outline">Get in touch</a>
-    <a href="https://www.linkedin.com/in/joscornejo/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn ↗</a>
-  </div>
-</div>
+<div class="hero-panel">
+  <div class="sq" style="top:92px;left:46%"></div>
+  <div class="sq" style="top:230px;left:8%"></div>
+  <div class="sq" style="top:46px;right:14%"></div>
+  <div class="sq" style="top:368px;right:36%"></div>
+  <div class="sq" style="top:460px;left:28%"></div>
 
-<hr class="divider">
-
-<div class="section" id="cases">
-  <div class="hs-banner">
-    <div class="hs-dot"></div>
-    <p>These 3 cases cover e-commerce funnel optimization, controlled experimentation, and SaaS/app activation — the core skills for any growth-focused PM role.</p>
-  </div>
-  <div class="section-label">Case studies</div>
-  <div class="cases">
-
-    <!-- CASE 1 -->
-    <div class="case-card">
-      <div class="case-tags">
-        <span class="tag tag-cro">Funnel CRO</span>
-        <span class="tag tag-cro">Optimization Program</span>
-        <span class="tag tag-neutral">Healthcare · B2C</span>
-      </div>
-      <div class="case-title">Agendamiento 2.0 — Blue Medical scheduling funnel</div>
-      <div class="case-sub">Web + mobile · Guatemala & Costa Rica · GA4 · Hotjar · Power BI · ~500–700 daily appointments</div>
-      <div class="case-metrics">
-        <div class="case-metric">
-          <div class="case-metric-num">~+50%</div>
-          <div class="case-metric-label">relative lift in funnel completion rate</div>
-        </div>
-        <div class="case-metric">
-          <div class="case-metric-num">25%</div>
-          <div class="case-metric-label">reduction in avg. time-to-book</div>
-        </div>
-        <div class="case-metric">
-          <div class="case-metric-num">6,500+</div>
-          <div class="case-metric-label">daily unique sessions</div>
+  <div class="hero">
+    <div class="hero-copy">
+      <a class="status" href="https://josuecornejoarias.com/oneweek-xi" target="_blank" rel="noopener"><span class="pulse"></span>Just shipped: OneWeek XI ↗</a>
+      <h1>Hi, I'm Josué Cornejo<span class="role">Product Manager</span></h1>
+      <div class="term" aria-label="Selected results">
+        <div class="term-bar"><i></i><i></i><i></i><span>results.log</span></div>
+        <div class="term-body">
+          <div class="term-row"><span class="k">scheduling conversion</span><span class="v">~+50%</span></div>
+          <div class="term-row"><span class="k">time-to-book</span><span class="v">−25%</span></div>
+          <div class="term-row"><span class="k">calculator → quote</span><span class="v">2.1×</span></div>
         </div>
       </div>
-      <p class="case-body">Led a structured 2-year optimization program across Blue Medical's core scheduling funnel — covering heuristic evaluation, hypothesis backlog, guest checkout, and smart scheduling suggestions. Shifted booking volume from contact center to self-service digital.</p>
-      <a href="blue-medical-scheduling.html" class="toggle-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px">
-        View full case study
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      <p class="lead"><strong>6+ years</strong> building digital products across Central America and the Caribbean, from user discovery and experiments to delivery. SaaS, healthcare and e-commerce. Stanford-certified in project management.</p>
+      <div class="cta">
+        <a class="btn btn-light" href="#work">See my work <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="https://josuecornejo.notion.site/Product-portfolio-057d3b8b709c494da227a21bd54a122f" target="_blank" rel="noopener">Notion portfolio ↗</a>
+      </div>
     </div>
 
-    <!-- CASE 2 -->
-    <div class="case-card">
-      <div class="case-tags">
-        <span class="tag tag-cro">SaaS Activation</span>
-        <span class="tag tag-disc">Discovery-Led</span>
-        <span class="tag tag-neutral">Subscription · B2C</span>
+    <div class="portrait-wrap">
+      <div class="portrait">
+        <span class="initials" aria-hidden="true">JC</span>
+        <!-- To use a photo: add assets/profile.jpg (square, at least 800×800). It covers the initials automatically. -->
+        <img src="assets/profile.jpg" alt="Josué Cornejo" onerror="this.remove()">
       </div>
-      <div class="case-title">Bluemeds — prescription calculator redesign</div>
-      <div class="case-sub">Recurring medicine subscription · Guatemala · GA4 · Hotjar · User interviews · Usability testing</div>
-      <div class="case-metrics">
-        <div class="case-metric">
-          <div class="case-metric-num">2.1×</div>
-          <div class="case-metric-label">lift in visitor-to-quote conversion</div>
-        </div>
-        <div class="case-metric">
-          <div class="case-metric-num">1.5%→3.2%</div>
-          <div class="case-metric-label">visitor-to-quote conversion rate</div>
-        </div>
-        <div class="case-metric">
-          <div class="case-metric-num">↓ rage</div>
-          <div class="case-metric-label">frustration signals on calculator</div>
-        </div>
-      </div>
-      <p class="case-body">Bluemeds' savings calculator had high abandonment and rage-click signals in Hotjar. I ran user discovery, built prototypes, tested with patients, and shipped a redesign matched to how chronic patients actually think about their medications. Conversion more than doubled — and the output became a clinical sales tool.</p>
-      <a href="bluemeds.html" class="toggle-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px">
-        View full case study
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-
-    <!-- CASE 3 -->
-    <div class="case-card">
-      <div class="case-tags">
-        <span class="tag tag-exp">Experimentation</span>
-        <span class="tag tag-exp">Killed assumption</span>
-        <span class="tag tag-neutral">Healthcare · Retention · NPS</span>
-      </div>
-      <div class="case-title">Post-consultation NPS experiment — Blue Medical</div>
-      <div class="case-sub">Controlled experiment · ~500 patients · 4 weeks · Multiple clinics & specialties · Zero dev cost</div>
-      <div class="case-metrics">
-        <div class="case-metric">
-          <div class="case-metric-num">$0</div>
-          <div class="case-metric-label">development cost to run the experiment</div>
-        </div>
-        <div class="case-metric">
-          <div class="case-metric-num">6%</div>
-          <div class="case-metric-label">actually needed clinical follow-up — 94% had operational issues</div>
-        </div>
-        <div class="case-metric">
-          <div class="case-metric-num">4 wks</div>
-          <div class="case-metric-label">to surface the real problem and redirect investment</div>
-        </div>
-      </div>
-      <p class="case-body">The CEO believed post-consultation NPS would improve if patients could speak with a doctor after their visit. I designed a lightweight controlled experiment to test this assumption before any development. The data killed the hypothesis — and revealed the real problem was operational, not clinical.</p>
-      <a href="blue-medical-nps.html" class="toggle-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px">
-        View full case study
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-
-    <!-- CASE 4 -->
-    <div class="case-card">
-      <div class="case-tags">
-        <span class="tag tag-cro">Funnel Audit</span>
-        <span class="tag tag-cro">CRO Strategy</span>
-        <span class="tag tag-neutral">E-commerce · DTC · AI</span>
-      </div>
-      <div class="case-title">HeartStamp — full funnel audit & experiment backlog</div>
-      <div class="case-sub">External heuristic evaluation · heartstamp.com · Desktop + Mobile · Baymard · Growth.Design</div>
-      <div class="case-metrics">
-        <div class="case-metric">
-          <div class="case-metric-num">6 steps</div>
-          <div class="case-metric-label">full funnel analyzed end-to-end</div>
-        </div>
-        <div class="case-metric">
-          <div class="case-metric-num">8 tests</div>
-          <div class="case-metric-label">prioritized experiment backlog</div>
-        </div>
-        <div class="case-metric">
-          <div class="case-metric-num">~$285K</div>
-          <div class="case-metric-label">estimated recoverable revenue from single fix</div>
-        </div>
-      </div>
-      <p class="case-body">External CRO evaluation of HeartStamp's AI greeting card platform across the full purchase journey. Identified friction points at each funnel stage, applied behavioral psychology principles, and built a prioritized experiment backlog across acquisition, activation, checkout, and retention.</p>
-      <a href="heartstamp-audit.html" class="toggle-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px">
-        View full audit
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-
-  </div>
-</div>
-
-<hr class="divider">
-
-<div class="section" id="live">
-  <div class="section-label">Live products I've shipped</div>
-  <div class="live-grid">
-    <div class="live-card">
-      <div class="live-title">Hugo App</div>
-      <div class="live-role">IT Project Manager</div>
-      <div class="live-desc">Mobile super app for food ordering and delivery. Central America, Caribbean & Venezuela.</div>
-      <a class="live-link" href="https://www.elsalvador.com/h-noticias/h-negocios/hugo-cierra-operaciones-en-el-salvador/1029511/2023/" target="_blank" rel="noopener">
-        Acquired · View article
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-    <div class="live-card">
-      <div class="live-title">Blue Medical Scheduling</div>
-      <div class="live-role">IT Program & Project Manager</div>
-      <div class="live-desc">Web app for booking medical appointments, presential or virtual. Guatemala & Costa Rica.</div>
-      <a class="live-link" href="https://app.mibluemedical.com/?utm_source=SITIOWEB&utm_medium=SITIOWEB&utm_campaign=BOTONWEB&utm_id=BOTONWEB&utm_term=BOTONAGENDARCITA" target="_blank" rel="noopener">
-        View live
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-    <div class="live-card">
-      <div class="live-title">Bluemeds</div>
-      <div class="live-role">IT Program & Project Manager</div>
-      <div class="live-desc">Recurring prescription medicine delivery subscription. Guatemala.</div>
-      <a class="live-link" href="https://mibluemeds.com/" target="_blank" rel="noopener">
-        View live
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-    <div class="live-card">
-      <div class="live-title">YODA</div>
-      <div class="live-role">IT Manager</div>
-      <div class="live-desc">B2B SaaS platform connecting digital billboard owners with ad agencies. Central America.</div>
-      <a class="live-link" href="https://yodaooh.com/" target="_blank" rel="noopener">
-        View live
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-    <div class="live-card">
-      <div class="live-title">Adopte.org</div>
-      <div class="live-role">IT Manager</div>
-      <div class="live-desc">Platform connecting dog & cat rescuers with adopters. Central America.</div>
-      <a class="live-link" href="https://adopte.org/" target="_blank" rel="noopener">
-        View live
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-    <div class="live-card">
-      <div class="live-title">Vivolife</div>
-      <div class="live-role">IT Program & Project Manager</div>
-      <div class="live-desc">Loyalty membership platform with discounts and promotions. Blue Medical ecosystem. Guatemala.</div>
-      <a class="live-link" href="https://vivo.life" target="_blank" rel="noopener">
-        View live
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      <div class="badge b1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>Experiments</div>
+      <div class="badge b2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Conversion</div>
+      <div class="badge b3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Discovery</div>
     </div>
   </div>
 </div>
 
-<hr class="divider">
+<main class="wrap">
 
-<div class="section" id="tools">
-  <div class="section-label">Tools & stack</div>
-  <div class="tools-grid">
-    <div class="tool-chip"><div class="tool-dot"></div>GA4</div>
-    <div class="tool-chip"><div class="tool-dot"></div>Hotjar</div>
-    <div class="tool-chip"><div class="tool-dot"></div>Figma</div>
-    <div class="tool-chip"><div class="tool-dot"></div>SQL</div>
-    <div class="tool-chip"><div class="tool-dot"></div>Optimizely</div>
-    <div class="tool-chip"><div class="tool-dot"></div>Miro</div>
-    <div class="tool-chip"><div class="tool-dot"></div>Jira / Confluence</div>
-    <div class="tool-chip"><div class="tool-dot"></div>User interviews</div>
-    <div class="tool-chip"><div class="tool-dot"></div>Usability testing</div>
-    <div class="tool-chip"><div class="tool-dot"></div>Balsamiq</div>
+  <!-- FEATURED: ONEWEEK XI -->
+  <section id="featured">
+    <div class="eyebrow">featured</div>
+    <h2>My newest product, built 0→1</h2>
+    <p class="section-sub">A side project I took from a one-page PRD to a live, secured web app: research, product decisions, design and launch.</p>
+
+    <div class="card featured">
+      <div class="featured-body">
+        <div class="pill-row">
+          <span class="pill new">New</span>
+          <span class="pill">Side project</span>
+          <span class="pill">Next.js · Live data</span>
+        </div>
+        <h3>OneWeek XI: a squad builder for one gameweek in Fantasy Premier League</h3>
+        <p>Fantasy Premier League managers playing a one-week chip have to rebuild 15 players under a budget, fast. OneWeek XI asks seven plain questions (league position, risk appetite, favourite club and more), then builds an optimized squad and explains every decision and how confident it is.</p>
+        <div class="facts">
+          <div class="fact"><b>7</b><span>questions, with a clear back step</span></div>
+          <div class="fact"><b>15</b><span>players picked within £100M</span></div>
+          <div class="fact"><b>0</b><span>accounts or sign-ups needed</span></div>
+        </div>
+        <div class="cta">
+          <a class="btn btn-light" href="https://josuecornejoarias.com/oneweek-xi" target="_blank" rel="noopener">Try it live ↗</a>
+          <a class="btn btn-ghost" href="oneweek-xi.html">Read the case study <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="featured-art" aria-hidden="true">
+        <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="pitch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d52"/><stop offset="1" stop-color="#1a1236"/></linearGradient>
+          </defs>
+          <rect width="400" height="320" fill="url(#pitch)"/>
+          <g stroke="rgba(255,255,255,0.16)" fill="none" stroke-width="1.5">
+            <rect x="40" y="24" width="320" height="272" rx="6"/>
+            <line x1="40" y1="160" x2="360" y2="160"/>
+            <circle cx="200" cy="160" r="34"/>
+            <rect x="140" y="24" width="120" height="44"/>
+            <rect x="140" y="252" width="120" height="44"/>
+          </g>
+          <g font-family="Inter, sans-serif" font-size="9" font-weight="700" text-anchor="middle">
+            <g fill="#ffe234"><circle cx="130" cy="60" r="13"/><circle cx="200" cy="52" r="13"/><circle cx="270" cy="60" r="13"/></g>
+            <g fill="#a9e3d3"><circle cx="85" cy="126" r="13"/><circle cx="155" cy="134" r="13"/><circle cx="245" cy="134" r="13"/><circle cx="315" cy="126" r="13"/></g>
+            <g fill="#eef2f1"><circle cx="120" cy="206" r="13"/><circle cx="200" cy="212" r="13"/><circle cx="280" cy="206" r="13"/></g>
+            <circle cx="200" cy="258" r="13" fill="#9ca8a5"/>
+            <text x="200" y="55" fill="#1e1538">C</text>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="11">
+            <rect x="144" y="282" width="112" height="28" rx="14" fill="#ffe234"/>
+            <text x="200" y="300" text-anchor="middle" fill="#1e1538" font-weight="600">3-4-3 · High</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section id="work">
+    <div class="eyebrow">case studies</div>
+    <h2>Selected work</h2>
+    <p class="section-sub">Conversion, experimentation and discovery in healthcare and e-commerce.</p>
+
+    <div class="case-grid">
+      <a class="card case" href="blue-medical-scheduling.html">
+        <div class="kicker">Funnel optimization · Healthcare</div>
+        <h3>Blue Medical: rebuilding the appointment-booking funnel</h3>
+        <p>A two-year program on the main scheduling funnel (web and mobile, Guatemala and Costa Rica) that moved bookings from the call centre to self-service.</p>
+        <div class="case-metrics">
+          <div><b>~+50%</b><span>funnel completion</span></div>
+          <div><b>−25%</b><span>average time to book</span></div>
+        </div>
+        <span class="more">Read case study <span aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="card case" href="bluemeds.html">
+        <div class="kicker">Activation · Discovery-led</div>
+        <h3>Bluemeds: redesigning the prescription savings calculator</h3>
+        <p>Interviews, prototypes and patient testing to fix a calculator people were abandoning. The result also became a sales tool for clinics.</p>
+        <div class="case-metrics">
+          <div><b>2.1×</b><span>visitor-to-quote conversion</span></div>
+          <div><b>1.5→3.2%</b><span>quote conversion rate</span></div>
+        </div>
+        <span class="more">Read case study <span aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="card case" href="blue-medical-nps.html">
+        <div class="kicker">Experimentation · Retention</div>
+        <h3>Blue Medical: testing a CEO assumption before building it</h3>
+        <p>A four-week controlled experiment with ~500 patients showed the NPS problem was operational, not clinical, before any development money was spent.</p>
+        <div class="case-metrics">
+          <div><b>$0</b><span>development cost</span></div>
+          <div><b>94%</b><span>of issues were operational</span></div>
+        </div>
+        <span class="more">Read case study <span aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="card case" href="heartstamp-audit.html">
+        <div class="kicker">Funnel audit · E-commerce</div>
+        <h3>HeartStamp: full-funnel audit and experiment backlog</h3>
+        <p>An outside review of an AI greeting-card store, from first visit to checkout and retention, turned into a prioritized list of tests.</p>
+        <div class="case-metrics">
+          <div><b>8</b><span>prioritized experiments</span></div>
+          <div><b>~$285K</b><span>estimated recoverable revenue</span></div>
+        </div>
+        <span class="more">Read the audit <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- SHIPPED -->
+  <section id="shipped">
+    <div class="eyebrow">shipped</div>
+    <h2>Products I've helped launch</h2>
+    <p class="section-sub">Live products where I led delivery as program, project or IT manager.</p>
+
+    <div class="live-grid">
+      <div class="card live">
+        <div class="live-top"><h4>Blue Medical Scheduling</h4><span class="status-tag">Live</span></div>
+        <div class="role">IT Program &amp; Project Manager</div>
+        <p>Web app to book in-person or virtual medical appointments. Guatemala and Costa Rica.</p>
+        <a href="https://app.mibluemedical.com/" target="_blank" rel="noopener">View live ↗</a>
+      </div>
+      <div class="card live">
+        <div class="live-top"><h4>Bluemeds</h4><span class="status-tag">Live</span></div>
+        <div class="role">IT Program &amp; Project Manager</div>
+        <p>Subscription for recurring prescription medicine delivery. Guatemala.</p>
+        <a href="https://mibluemeds.com/" target="_blank" rel="noopener">View live ↗</a>
+      </div>
+      <div class="card live">
+        <div class="live-top"><h4>Vivolife</h4><span class="status-tag">Live</span></div>
+        <div class="role">IT Program &amp; Project Manager</div>
+        <p>Loyalty membership with discounts and promotions in the Blue Medical ecosystem. Guatemala.</p>
+        <a href="https://vivo.life" target="_blank" rel="noopener">View live ↗</a>
+      </div>
+      <div class="card live">
+        <div class="live-top"><h4>YODA</h4><span class="status-tag">Live</span></div>
+        <div class="role">IT Manager</div>
+        <p>B2B SaaS connecting digital billboard owners with ad agencies. Central America.</p>
+        <a href="https://yodaooh.com/" target="_blank" rel="noopener">View live ↗</a>
+      </div>
+      <div class="card live">
+        <div class="live-top"><h4>Adopte.org</h4><span class="status-tag">Live</span></div>
+        <div class="role">IT Manager</div>
+        <p>Platform connecting dog and cat rescuers with adopters. Central America.</p>
+        <a href="https://adopte.org/" target="_blank" rel="noopener">View live ↗</a>
+      </div>
+      <div class="card live">
+        <div class="live-top"><h4>Hugo App</h4><span class="status-tag">Closed 2023</span></div>
+        <div class="role">IT Project Manager</div>
+        <p>Super app for food ordering and delivery across Central America, the Caribbean and Venezuela.</p>
+        <a href="https://www.elsalvador.com/h-noticias/h-negocios/hugo-cierra-operaciones-en-el-salvador/1029511/2023/" target="_blank" rel="noopener">Read the news ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTION -->
+  <section>
+    <div class="card notion">
+      <div>
+        <div class="eyebrow">previous work</div>
+        <h3>More projects in my Notion portfolio</h3>
+        <p>Earlier case studies and product work, collected before this site.</p>
+      </div>
+      <a class="btn btn-light" href="https://josuecornejo.notion.site/Product-portfolio-057d3b8b709c494da227a21bd54a122f" target="_blank" rel="noopener">Open Notion portfolio ↗</a>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="eyebrow">skills &amp; tools</div>
+    <h2>How I work</h2>
+    <p class="section-sub">The methods and tools behind the results above.</p>
+    <div class="skills">
+      <div class="card skill">
+        <h4>discover</h4>
+        <div class="chips"><span class="chip">User interviews</span><span class="chip">Usability testing</span><span class="chip">Heuristic reviews</span><span class="chip">Hotjar</span><span class="chip">Miro</span></div>
+      </div>
+      <div class="card skill">
+        <h4>measure &amp; test</h4>
+        <div class="chips"><span class="chip">GA4</span><span class="chip">SQL</span><span class="chip">Optimizely</span><span class="chip">A/B testing</span><span class="chip">Power BI</span><span class="chip">PostHog</span></div>
+      </div>
+      <div class="card skill">
+        <h4>design &amp; deliver</h4>
+        <div class="chips"><span class="chip">Figma</span><span class="chip">Balsamiq</span><span class="chip">Jira / Confluence</span><span class="chip">Next.js prototypes</span><span class="chip">Vercel</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="card contact" id="contact">
+    <div class="eyebrow">contact</div>
+    <h2>Let's build something people use</h2>
+    <p>Open to conversations about product roles and projects.</p>
+    <div class="cta">
+      <a class="btn btn-light" href="mailto:joscornejoa@gmail.com">Email me <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/joscornejo/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
   </div>
-</div>
 
-<hr class="divider">
+  <footer>
+    <p>Metrics are approximate to respect NDAs; all work reflects real products and results. OneWeek XI is an independent project, not affiliated with the Premier League or Fantasy Premier League.</p>
+    <nav aria-label="Footer">
+      <a href="mailto:joscornejoa@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/joscornejo/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://josuecornejo.notion.site/Product-portfolio-057d3b8b709c494da227a21bd54a122f" target="_blank" rel="noopener">Notion</a>
+    </nav>
+  </footer>
+</main>
 
-<footer>
-  <p class="footer-note">Metrics are approximated to protect NDA obligations. All work reflects real products and real results. Additional case studies (product discovery) available on request.</p>
-  <div class="footer-contact">
-    <a href="mailto:joscornejoa@gmail.com">joscornejoa@gmail.com</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/joscornejo/" target="_blank" rel="noopener">LinkedIn ↗</a>
-  </div>
-</footer>
-
-<script>
-function toggle(id, btn) {
-  const el = document.getElementById(id);
-  const open = el.classList.toggle('open');
-  btn.classList.toggle('open', open);
-  const svg = btn.querySelector('svg');
-  btn.childNodes[0].textContent = open ? 'Collapse ' : 'Read full case ';
-}
-</script>
 </body>
 </html>
