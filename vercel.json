@@ -1,4 +1,5 @@
 {
+  "trailingSlash": false,
   "rewrites": [
     { "source": "/oneweek-xi", "destination": "https://oneweek-xi.vercel.app/oneweek-xi" },
     { "source": "/oneweek-xi/:path*", "destination": "https://oneweek-xi.vercel.app/oneweek-xi/:path*" }
